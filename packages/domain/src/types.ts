@@ -22,6 +22,7 @@ export interface Tenant {
 export interface Holder {
   id: HolderId;
   tenantId: TenantId;
+  insurerId: TenantId;
   name: string;
   email: string;
   policyRef: string;
