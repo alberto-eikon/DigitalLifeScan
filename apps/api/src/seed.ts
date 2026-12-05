@@ -91,7 +91,7 @@ export function seed(now = new Date()): Data {
       canVerifyDeaths: true,
       webhookSecret: DEMO.mutualSecret,
       pricePerPolicyCents: 45,
-      policies: 50_000,
+      policies: 150,
     },
   };
 

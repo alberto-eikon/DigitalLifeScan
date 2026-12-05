@@ -46,10 +46,14 @@ interface Tenant {
   brand: { displayName: string; accent: string };
   integration: IntegrationMode;
   canVerifyDeaths: boolean;          // decisión 2
-  webhookSecret?: string;            // solo si canVerifyDeaths
 }
+// En el almacén, la entidad guarda además webhookSecret (si verifica) e insurerId (si es correduría).
 
-interface Holder { id: HolderId; tenantId: TenantId; name: string; email: string; policyRef: string }
+interface Holder {
+  id: HolderId; tenantId: TenantId;   // quien distribuye y pone la marca
+  insurerId: TenantId;                // quien tramita el siniestro y puede verificar
+  name: string; email: string; policyRef: string;
+}
 
 // Escaneo
 type CategoryId = 'archivos' | 'identidad' | 'suscripciones' | 'correo'
@@ -178,4 +182,4 @@ Cada unidad termina con algo que se puede ejecutar y comprobar. No se empieza la
 | U9 | Panel de entidad, marca blanca, calculadora | Prueba en navegador: cambiar el nombre cambia la cabecera en todas las vistas |
 | U10 | Catálogo de guía post mortem por servicio | Test: todo servicio del escaneo tiene guía |
 
-**Prototipo = U0 a U10** con persistencia en memoria. **Producción** añade, en este orden: Postgres con cifrado en reposo, autenticación (enlace mágico y OIDC desde el área de cliente), registro de auditoría, notificaciones reales (email y SMS), alojamiento en la UE, EIPD y revisión legal, y la integración del webhook con la primera entidad piloto.
+**Prototipo = U0 a U10**, terminado: 27 tests de dominio y API y un recorrido en navegador (`e2e/recorrido.cjs`) en verde. Persistencia en memoria con volcado a JSON. **Producción** añade, en este orden: Postgres con cifrado en reposo, autenticación (enlace mágico y OIDC desde el área de cliente), registro de auditoría, notificaciones reales (email y SMS), alojamiento en la UE, EIPD y revisión legal, y la integración del webhook con la primera entidad piloto.
