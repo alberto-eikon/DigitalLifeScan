@@ -1,0 +1,23 @@
+{
+  "name": "perdura",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/domain && tsc -p apps/api && tsc -p apps/web && tsc -p tsconfig.test.json",
+    "dev:api": "npm run dev -w @perdura/api",
+    "dev:web": "npm run dev -w @perdura/web",
+    "dev": "concurrently -k -n api,web \"npm run dev:api\" \"npm run dev:web\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
